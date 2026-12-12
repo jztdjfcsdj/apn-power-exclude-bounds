@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\emin}{e_{\min}}
+\title{Three-Sidon-set inequalities and improved uniform\protect\\ exclude-multiplicity bounds for APN power functions}
+\author{Research manuscript for review (authorship to be confirmed)}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a directed three-set coverage inequality for Sidon sets of cardinality $N$ in a binary group of order $N^2$. Applied to three scalar images of an almost perfect nonlinear (APN) power graph, an integer-valued refinement of a two-square certificate gives an exclude-multiplicity bound of $\max\{1,\lceil(N-24)/60\rceil\}$ away from the coordinate axes. A subfield count on the exceptional vertical axis yields a growing uniform bound on all off-graph points: of order $N$ in odd binary dimension and at least order $\sqrt N$ in even dimension. The latter extends to all CCZ-equivalent graphs. The bound on Hamming distance in the original power coordinates is of order $N$ in both parities. These results quantitatively strengthen the contemporaneous all-power result of the Davis research project, whose mixed-moment certificate is the Fourier counterpart of the two squares used here. The general one-point modification problem for arbitrary APN maps is not resolved.
+\end{abstract}
+
+\section{Introduction and statements}
+Let $E=\F_{2^n}$, $N=2^n$ and $n\ge3$. A function $F:E\to E$ is APN if for every $a\ne0$ and every $b\in E$, the equation $F(x+a)+F(x)=b$ has at most two solutions. Its graph $S_F=\{(x,F(x)):x\in E\}$ is then a Sidon set in the additive group $E^2$: the sums of unordered pairs of distinct elements are all different. Conversely, this Sidon property implies the APN condition.
+
+For a Sidon set $S$ and $p\notin S$, write $\mu_S(p)$ for the number of unordered triples of distinct elements of $S$ with sum $p$. This is the exclude multiplicity in the terminology of \cite{MT,Thornburgh}. Its minimum over $p\notin S$ is denoted by $\emin(S)$. Positivity of the minimum is equivalent to inclusion-maximality of $S$, not to maximum cardinality. The question whether every APN graph is maximal is equivalent to the one-point modification conjecture \cite{Carlet,MT}.
+
+Mihaila and Thornburgh \cite[Open Problem 8.1]{MT} ask for lower bounds on exclude multiplicities for the Dobbertin family or for general APN powers. Their paper includes the affine-invariance and distance framework as well as the exact odd-dimensional axis counts. A contemporaneous public result from the Davis project \cite{Davis,DavisIssue} gives maximality for all APN power graphs and a bound $N/88-1/3$ on all off-graph points except possibly the nonzero vertical cubes in even dimension, where it establishes positivity. The same work obtains a linear Hamming-distance bound in power coordinates. We do not claim priority for these qualitative conclusions or for the underlying two-square certificate. We study its integer refinement and its consequences in the absence of power-graph symmetries.
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Uniform exclude bound]\label{th:main}
+Let $F(x)=x^d$ with $d>0$ be APN on $E$. Put
+\[
+ L_N=\max\left\{1,\ceil{\frac{N-24}{60}}\right\}.
+\]
+If $S$ is the graph of $F$ or any graph CCZ-equivalent to it, then
+\[
+ \emin(S)\ge B_n:=
+ \begin{cases}
+ L_N,&n\text{ odd},\\
+ \min\{L_N,(2^{n/2}-1)/3\},&n\equiv0\pmod4,\\
+ \min\{L_N,2^{n/2}-1\},&n\equiv2\pmod4.
+ \end{cases}
+\]
+In the original power coordinates, $\mu_{S_F}(a,b)\ge L_N$ whenever $(a,b)\notin S_F$ and $a\ne0$. No list of APN exponents is assumed.
+\end{theorem}
+
+\begin{corollary}[Distance]\label{co:distance}
+For any APN map $G$ distinct from an APN map $H$ whose graph is CCZ-equivalent to an APN power graph, $d(H,G)\ge B_n+1$. If $H(x)=x^d$ itself, then $d(H,G)\ge L_N+1$ in both parities. In particular no one-point modification of any such $H$ is APN.
+\end{corollary}
+
+The combinatorial ingredient is a general three-set inequality, stated below. In contrast with Theorem~\ref{th:main}, it does not require any of the three sets to be graphs or to be related by an affine map.
+
+\section{Counting in binary Sidon sets}
+Let $A$ be a binary elementary abelian group of order $N^2$ and let $S_0,S_1,S_2\subset A$ be Sidon sets of size $N$ (not necessarily distinct). All convolutions are unnormalized: $(f*g)(x)=\sum_y f(y)g(x+y)$. Write $f_i=1_{S_i}$ and let $B_i$ be the indicator of the sums of two distinct elements of $S_i$. Define
+\[
+ h=\frac{N(N-1)}2,\quad R_{ij}=f_i*f_j,\quad
+ k_{ij}=\ip{B_i}{B_j},\quad P_{ij}=\ip{B_i}{R_{ij}},\quad r_{ij}=|S_i\cap S_j|,
+\]
+where $\ip{f}{g}=\sum_{x\in A}f(x)g(x)$. Let $C_i=f_i*f_i*f_i$, the ordered triple count (repetitions allowed), and $M_{ij}=\sum_{x\in S_j} C_i(x)$. On $S_i$, $C_i=3N-2$; off $S_i$, $C_i=6\mu_{S_i}$. Indeed a repeated entry leaves a point of $S_i$, and no sum of three distinct points can belong to $S_i$ by the Sidon property. The constant triple is counted three times when selecting the repeated pair.
+
+\begin{lemma}[Two-square identity]\label{lem:squares}
+Put $U=4B_0+R_{01}+R_{02}$ and $V=-2B_0+3B_1+R_{12}$. Then
+\begin{align}
+ \|U\|^2+\|V\|^2
+ &=29h+3N^2+2Nr_{12}+4(k_{02}+k_{12}-2k_{01})\notag\\
+ &\qquad +8P_{01}+8P_{02}+6P_{12}.\label{eq:squares}
+\end{align}
+Moreover $M_{ij}=Nr_{ij}+2P_{ij}$.
+\end{lemma}
+\begin{proof}
+The Sidon property gives $R_{ii}=N\delta_0+2B_i$ and $\|B_i\|^2=\sum_xB_i(x)=h$. Reordering the finite sums in a binary group gives
+\begin{align*}
+ \|R_{ij}\|^2&=\ip{R_{ii}}{R_{jj}}=N^2+4k_{ij},\\
+ \ip{R_{01}}{R_{02}}&=\ip{R_{00}}{R_{12}}=Nr_{12}+2\ip{B_0}{R_{12}}.
+\end{align*}
+For example, the first identity counts $s_i+s_j=t_i+t_j$ as $s_i+t_i=s_j+t_j$. In the second, the same rearrangement pairs the two points of $S_0$. Expanding the squares now gives \eqref{eq:squares}; the mixed terms $+4\ip{B_0}{R_{12}}$ and $-4\ip{B_0}{R_{12}}$ cancel. Finally $M_{ij}=\ip{R_{ii}}{R_{ij}}$, which yields the last identity.
+\end{proof}
+
+\begin{theorem}[Directed three-set inequality]\label{th:triangle}
+For any three such Sidon sets,
+\begin{align}
+ 8P_{01}+7P_{02}+6P_{12}+2Nr_{12}&\ge \frac{N(N-5)}2,\label{eq:triangleP}\\
+ 8M_{01}+7M_{02}+6M_{12}&\ge N(N-5)+8Nr_{01}+7Nr_{02}+2Nr_{12}.\label{eq:triangleM}
+\end{align}
+In particular $\max\{M_{01},M_{02},M_{12}\}\ge N(N-5)/21$.
+\end{theorem}
+\begin{proof}
+All functions are integer-valued. The pointwise inequalities $U^2\ge8U-16$ and $V^2\ge3V-2$ follow from $(U-4)^2\ge0$ and $(V-1)(V-2)\ge0$. The latter uses integrality even if $V$ is negative. We have $\sum U=4h+2N^2$ and $\sum V=h+N^2$, hence the sum of the two squares is at least $35h+N^2$.
+
+Retain two additional nonnegative remainders. On the support of $B_0$,
+\[
+ (U-4)^2=(R_{01}+R_{02})^2\ge R_{01}+R_{02}.
+\]
+On the support of $B_1$ outside that of $B_0$, $V\ge3$, so $(V-1)(V-2)\ge2$. Combining with \eqref{eq:squares} gives
+\begin{multline}\label{eq:intermediate}
+ 8P_{01}+8P_{02}+6P_{12}+4(k_{02}+k_{12}-2k_{01})\\
+ \ge N^2-3N-2Nr_{12}+P_{01}+P_{02}+2(h-k_{01}).
+\end{multline}
+By inclusion-exclusion on supports, $k_{02}+k_{12}\le h+k_{01}$. Next, on the support of $B_0$ use $R_{01}^2\ge R_{01}$, and outside it use $R_{01}^2\ge3R_{01}-2$. Summing gives
+\[
+ N^2+4k_{01}\ge P_{01}+3(N^2-P_{01})-2(N^2-h),
+\]
+so $2k_{01}\ge h-P_{01}$. Substituting both estimates into \eqref{eq:intermediate}, we obtain
+\begin{align*}
+ 7P_{01}+7P_{02}+6P_{12}+2Nr_{12}
+ &\ge N^2-3N-2(h-k_{01})\\
+ &\ge N^2-3N-h-P_{01}.
+\end{align*}
+This proves \eqref{eq:triangleP}. Multiplying by two and replacing $2P_{ij}$ by $M_{ij}-Nr_{ij}$ yields \eqref{eq:triangleM}. The maximum bound follows because the three coefficients sum to $21$.
+\end{proof}
+
+\begin{lemma}[Synchronized strengthening]\label{lem:sync}
+Suppose that $r_{01}=r_{02}=r_{12}=1$, that all three $k_{ij}$ for $i<j$ equal $k$, and that all three $P_{ij}$ for $i<j$ equal $P$. Then
+\[
+ 20P\ge (N-1)(N-4)+2(h-k).
+\]
+\end{lemma}
+\begin{proof}
+At zero, all $B_i$ vanish, and $U(0)=2$, $V(0)=1$. Thus the first remainder contributes an extra $4$ there, not counted in the preceding two remainder estimates. With the stated equalities, \eqref{eq:intermediate} becomes $22P\ge N^2-5N+4+2P+2(h-k)$. Rearrange.
+\end{proof}
+
+\begin{remark}[Relation to the mixed-moment certificate]\label{rm:fourier}
+The two squares in Lemma~\ref{lem:squares} are not unrelated to the spectral proof of \cite{Davis}. Write $W_i(\chi)=\sum_{x\in S_i}\chi(x)$ for a real character of $A$, and $X=W_0/\sqrt N$, $Y=W_1/\sqrt N$, $Z=W_2/\sqrt N$. Then
+\[
+ \frac{\widehat U}{N}=2(X^2-1)+XY+XZ,\qquad
+ \frac{\widehat V}{N}=-(X^2-1)+\tfrac32(Y^2-1)+YZ.
+\]
+These identities follow from $R_{ii}=N\delta_0+2B_i$ and the convolution theorem, and identify the exact same quadratic expressions used in \cite{Davis}. The additional step here uses the integer values of $U,V$ and support intersections on the original group, rather than just nonnegativity of their spectral squared norms. This also gives the unsynchronized inequality in Theorem~\ref{th:triangle}.
+\end{remark}
+
+\section{Non-axis points of APN power graphs}
+Fix a power $F(x)=x^d$ as in Theorem~\ref{th:main} and write $S=S_F$. Suppose $p=(a,c)\notin S$ with $ac\ne0$. Let $b=c/a^d$, so $b\ne0,1$, and consider
+\[
+ S_i=\{(x,b^ix^d):x\in E\},\qquad i=0,1,2.
+\]
+All three sets are Sidon. Since $1,b,b^2$ are distinct, any two intersect only at zero. Multiplication of the second coordinate by $b$ sends the ordered pair $(S_0,S_1)$ to $(S_1,S_2)$; simultaneous squaring of both coordinates sends it to $(S_0,S_2)$. Both maps are additive bijections, so the directed $P_{ij}$ and $k_{ij}$ are synchronized. No symmetry reversing an ordered pair is needed.
+
+For $t\in E^\times$, the map $(x,y)\mapsto(tx,t^dy)$ preserves $S$ and acts transitively on $S_1\setminus\{0\}$. Consequently, with $\mu=\mu_S(a,c)$,
+\[
+ N+2P=M_{01}=3N-2+6(N-1)\mu,
+ \qquad P=(N-1)(1+3\mu).
+\]
+Lemma~\ref{lem:sync} now yields the strengthened estimate
+\begin{equation}\label{eq:nonaxis}
+ 60\mu\ge N-24+\frac{2(h-k)}{N-1}\ge N-24.
+\end{equation}
+Since $\mu$ is an integer, the asserted bound $\mu\ge L_N$ follows for $n\ge5$. The dimensions $3$ and $4$ are treated below.
+
+\section{Coordinate axes}
+Set $g=\gcd(d,N-1)$. Each $d$-th root of unity $\zeta\ne1$ gives a distinct solution $x=1/(1+\zeta)$ of $F(x)+F(x+1)=0$. Thus $g-1\le2$. As $g$ is odd, $g\in\{1,3\}$. When $n$ is odd, $3\nmid N-1$, hence $g=1$. When $n$ is even, $g=1$ would imply that $F$ restricts to a permutation of $\F_4$. The four graph points with inputs in $\F_4$ would sum to zero, a contradiction. Therefore $g=3$ in even dimension (see also \cite{Davis}).
+
+\subsection{Vertical axis: a subfield bound for the cube class}
+Define $J(t)=1+F(t)+F(t+1)$. Its nonempty fibers are exactly pairs $\{t,t+1\}$ and $J^{-1}(0)=\{0,1\}$ by APN. Write $D=J(E)\setminus\{0\}$, of size $N/2-1$. For $c\ne0$, every ordered triple with input sum zero and output sum $c$ has the unique form $(x,tx,(t+1)x)$ with $x\ne0$ and $t\ne0,1$. The output equation is $x^dJ(t)=c$.
+
+If $g=1$, each of the $N-2$ choices of $t$ gives a unique $x$, so $\mu_S(0,c)=(N-2)/6$. If $g=3$, write $H=(E^\times)^3$. The image of the $d$-th power map on $E^\times$ is $H$ and each nonzero image value has three preimages. For a given $c\ne0$ each element of $D\cap cH$ gives two choices of $t$ and three of $x$ (because $c/J(t)\in H$). Hence
+\begin{equation}\label{eq:vertical}
+ \mu_S(0,c)=|D\cap cH|.
+\end{equation}
+Squaring preserves $D$ and interchanges the two noncube cosets of $H$. Since $|H|=(N-1)/3$, the multiplicity on each noncube coset is at least
+\begin{equation}\label{eq:noncube}
+ \frac{|D|-|H|}{2}=\frac{N-4}{12}.
+\end{equation}
+
+\begin{proposition}[Vertical cube class]\label{prop:subfield}
+If $n$ is even and $q=2^{n/2}$, then for every $c\in H$,
+\[
+ \mu_S(0,c)\ge
+ \begin{cases}
+ (q-1)/3,&q\equiv1\pmod3,\\
+ q-1,&q\equiv2\pmod3.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Let $K=\F_q\subset E=\F_{q^2}$ and
+\[
+ T=\{t\in E:t^q+t\in\{0,1\}\}.
+\]
+The map $t\mapsto t^q+t$ is additive, has kernel $K$, and has image contained in $K$ of cardinality $q$. It is therefore onto $K$, and $|T|=2q$. For $t\in T$, $t^q$ is either $t$ or $t+1$. Since $J(t+1)=J(t)$ and $J(t)^q=J(t^q)$, we have $J(T)\subseteq K$. The set $T$ is stable under $t\mapsto t+1$, and the APN condition implies each of its nonempty $J$-fibers has exactly two elements. Thus $|J(T)|=q$ and $J(T)=K$. In particular $K^\times\subseteq D$.
+
+If $\alpha$ generates $E^\times$, then $K^\times=\langle\alpha^{q+1}\rangle$. When $3\mid q+1$, all $q-1$ elements of $K^\times$ are cubes in $E$. Otherwise $3\mid q-1$, and precisely $(q-1)/3$ are cubes. In \eqref{eq:vertical}, $cH=H$ for $c\in H$, so the claim follows.
+\end{proof}
+
+\subsection{Horizontal axis: exact counts}
+For $a\ne0$ the ordered count $C_S(a,0)$ is independent of $a$, by power scaling. If $g=1$, there are $N^2$ ordered input triples whose outputs sum to zero, as $F$ is a permutation. Subtracting $C_S(0,0)=3N-2$ and dividing by $N-1$ gives $C_S(a,0)=N-2$. In particular the two axis formulas in odd dimension agree with \cite[Proposition 5.3]{MT}.
+
+If $g=3$, put $s=|\{u\in H:1+u\in H\}|$. The total number of ordered input triples whose outputs sum to zero is
+\[
+ 1+9(N-1)+27|H|s.
+\]
+The first term counts three zero inputs. For exactly one zero, there are three choices of position, $|H|$ possible nonzero output values for the other two, and $3^2$ choices of their inputs. For three nonzero outputs, choose the first output in $H$, their second-to-first ratio among the $s$ possibilities, and take $3^3$ preimages. Subtracting $3N-2$ and dividing by $N-1$ yields
+\begin{equation}\label{eq:horizontal}
+ 6\mu_S(a,0)=C_S(a,0)=6+9s.
+\end{equation}
+
+For completeness we evaluate this classical cubic cyclotomic count. Let $\chi$ be a multiplicative character of order three on $E^\times$ and let $J_\chi=\sum_{u\ne0,1}\chi(u)\chi(1+u)$. Expanding the two indicators of $H$ over $u\ne0,1$ gives
+\[
+ 9s=N-8+2\operatorname{Re}J_\chi.
+\]
+Indeed, each of the four single-character sums is $-1$, and the two conjugate cross terms are $-1$ since $u\mapsto u/(1+u)$ permutes $E\setminus\{0,1\}$. The two same-character terms are conjugate.
+
+For a nontrivial additive character $\psi$, put $G(\eta)=\sum_{x\ne0}\eta(x)\psi(x)$. For nontrivial $\eta$, expand the squared absolute value, group by the ratio of the two nonzero variables, and use additive orthogonality: the inner sum is $N-1$ for ratio $1$ and $-1$ otherwise. This gives $|G(\eta)|^2=N$. In the product $G(\chi)^2$ group by the sum of the two variables. The zero-sum term vanishes because $\chi^2$ is nontrivial, and for nonzero sum, division by that sum gives $G(\chi)^2=G(\chi^2)J_\chi$. Hence $|J_\chi|=q$. Also $u\mapsto u^2$ shows $J_\chi=\overline{J_\chi}$, so $J_\chi=\pm q$. Combining with \eqref{eq:horizontal} gives $6\mu=N-2\pm2q$. The divisibility by three fixes the sign:
+\begin{equation}\label{eq:exacth}
+ 6\mu_S(a,0)=
+ \begin{cases}
+ N-2-2q,&q\equiv1\pmod3,\\
+ N-2+2q,&q\equiv2\pmod3.
+ \end{cases}
+\end{equation}
+This is consistent with the common-output-multiset reduction to the cubic map in \cite{Davis}; no novelty is claimed for that reduction or the standard character-sum evaluation.
+
+\section{Small dimensions, global bound, and distance}
+The proof of positivity from \eqref{eq:nonaxis} requires $N\ge32$. For $n=3$, reduce the exponent modulo seven with the zero residue interpreted as the function equal to one off zero. That function is excluded by $g\le3$, and the linear powers $1,2,4$ are not APN. The remaining exponents $3,6,5$ are obtained from $3$ by output squaring. For $n=4$, $g=3$ forces the exponent to be one of $3,6,9,12$ modulo fifteen, again the output-squaring orbit of $3$. These are only small-field reductions, not a classification assumption in general dimension.
+
+For the cubic graph, the map
+\[
+ (x,y)\longmapsto(x+a,y+ax^2+a^2x+a^3)
+\]
+is an affine bijection preserving the graph; it sends $(a,c)$ to $(0,c+a^3)$. The vertical-axis counts above are positive in the relevant dimensions. Therefore all off-graph points for the cubic and its output-squaring images have positive multiplicity. Since $L_N=1$ for $N=8,16$, the desired small-dimensional bound follows.
+
+For all $q\ge4$, both $(N-4)/12$ and $(N-2-2q)/6$ are at least $1$ and at least $(N-24)/60$ (substitute $N=q^2$). Also $(N-2)/6$ is at least $L_N$ for odd $n\ge3$. Integrality, \eqref{eq:nonaxis}, \eqref{eq:noncube}, \eqref{eq:exacth}, and Proposition~\ref{prop:subfield} therefore give the bound $B_n$ in the original power coordinates. The parity split follows from $2^{n/2}\equiv(-1)^{n/2}\pmod3$.
+
+If $T(z)=Lz+t$ is an affine bijection in characteristic two, then $T(x)+T(y)+T(z)=T(x+y+z)$. Thus the unordered triple representations of any point are in bijection with the representations of its image. This proves the CCZ-invariant minimum bound of Theorem~\ref{th:main}. The axis-specific estimates need not be invariant under a general CCZ transformation.
+
+For the distance assertion, let $H\ne G$ be APN and pick $a$ with $H(a)\ne G(a)$. Every triple in $S_H$ summing to $(a,G(a))$ avoids the old graph point with input $a$; otherwise the other two inputs would coincide. Distinct such triples are disjoint: a common point would leave two distinct pairs with the same sum, contrary to Sidon uniqueness. Each triple must contain another changed input, or the new graph would contain four distinct points with zero sum. Hence
+\[
+ d(H,G)\ge 1+\mu_{S_H}(a,G(a))\ge1+\emin(S_H),
+\]
+as in \cite[Lemma 3.1]{MT}. Since $B_n\ge1$, there are at least two changed inputs. For $H$ a power in its original coordinates we may choose a nonzero changed input, where the stronger bound $L_N$ applies. This proves Corollary~\ref{co:distance}. The last step is also used in \cite{Davis}; the numerical improvement here comes from \eqref{eq:nonaxis}.
+
+\section{A consequence without power symmetry}
+Let $S$ be any $N$-point Sidon set in $A$ and $g$ an affine bijection of $A$. Set $M(g)=\sum_{p\in gS} C_S(p)$ and let $K$ be the affine stabilizer of $S$. Then $M$ is constant on $K$-double cosets. Applying Theorem~\ref{th:triangle} to $S,gS,ghS$ and discarding the nonnegative intersection contributions gives
+\[
+ 8M(g)+7M(gh)+6M(h)\ge N(N-5).
+\]
+In particular the set of $g$ with $M(g)<N(N-5)/21$ is product-free. This illustrates a constraint on low-coverage affine images without spectral restrictions. The inequality alone does not exclude a single uncovered point, since its orbit under the stabilizer may be small. It does not prove the unrestricted APN one-point modification conjecture.
+
+\section*{Verification and provenance}
+The argument above is a written proof, independent of finite enumeration. An accompanying independent numerical check from the project audit enumerates the APN exponents in dimensions $3$ through $8$ and checks the counting identities on general small Sidon sets. It is not a substitute for a proof or for formal verification. No Lean verification or human peer review is claimed. The research derivations and the manuscript were generated with AI assistance. Authorship and responsibility for any public submission must be confirmed by the human project owner; the disclosure should be retained and adapted to the destination's policy. The project archive is dated 13 December 2026 (local date). The earlier public Davis claim is dated 12 December 2026 UTC; independent origin or priority cannot be inferred from private file timestamps. The comparison in Remark~\ref{rm:fourier} is included to avoid overstating novelty.
+
+\begin{thebibliography}{9}
+\bibitem{MT} M. Mihaila and D. Thornburgh, \emph{On lower bounds for the distances between APN functions}, Cryptography and Communications \textbf{18} (2026), 2089--2121. \href{https://doi.org/10.1007/s12095-026-00908-9}{doi:10.1007/s12095-026-00908-9}.
+\bibitem{Carlet} C. Carlet, \emph{On APN functions whose graphs are maximal Sidon sets}, LATIN 2022. \href{https://doi.org/10.1007/978-3-031-20624-5_15}{doi:10.1007/978-3-031-20624-5\_15}.
+\bibitem{Thornburgh} D. Thornburgh, \emph{Uniform exclude distributions of Sidon sets}, preprint, \href{https://arxiv.org/abs/2407.11783}{arXiv:2407.11783} (2024).
+\bibitem{Davis} C. Davis research project (written argument credited to OpenAI Codex), \emph{A two-square bound for every APN power}, public research note, 12 December 2026. \href{https://itsdavis.com/solved-conjectures/results/dobbertin-exclude-multiplicities/all-powers/}{Canonical proof page}, accessed 13 December 2026.
+\bibitem{DavisIssue} C. Davis research project, \emph{Mihaila--Thornburgh Open Problem 8.1}, GitHub issue \href{https://github.com/1337isnot1337/solved-conjectures/issues/1722}{\#1722}, all-power proof recorded 12 December 2026, including commit \texttt{c49fede}. Public record, not a peer-reviewed publication.
+\end{thebibliography}
+\end{document}
